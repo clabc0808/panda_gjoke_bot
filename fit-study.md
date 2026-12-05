@@ -79,6 +79,26 @@ proportions (350 total − ~120 legs − 95 trunk − ~25 neck stack ≈ 110–1
    Ring seat still open: small hat on top of the head, or inside the
    crown behind pinholes. Research note:
    panda-mic-array-alternatives-2026-11-17 (goal files).
+10. **Head slightly slimmer front-to-back (approved by him 2026-11-19)**:
+    the head shell is drawn shallower, slimming at the BACK only — the
+    70 mm stereo baseline between the eye cameras is untouched, and the
+    crown is NOT slimmed until the ReSpeaker Flex ring is measured (its
+    seat, resolution 9, is still open). Saving ~15–25 g of shell against
+    head contents of ~235 g vs the 250 g budget. Exact depth is set at
+    CAD.
+11. **Forward rangefinder ADDED (his decision, 2026-11-21)**: the
+    Yahboom TinyF laser rangefinder he already owns (35.5 × 16.2 ×
+    13.5 mm, 3.6 g; 20 mm–4 m, ±3%, 3° beam, UART, 5 V) mounts INSIDE
+    the trunk against the front panel, behind a small open slot
+    (~20 × 10 mm, clearing both optical windows; module ≤5 mm behind
+    the panel). It is the walking-direction collision reflex of the
+    safety layer; wiring stays inside the trunk (spare Pi UART + 5 V
+    from the buck rail), so the neck bundle is unchanged. This takes
+    the safety pressure off the parked C1 placement (resolution 6
+    stands — the C1 remains the 360° mapping sensor, placed when he
+    decides). CAD must reserve the ~36 × 17 × 14 mm pocket against the
+    trunk front panel. Design note: panda-tinyf-tummy-mount-2026-11-21
+    (goal files).
 
 ---
 
@@ -613,3 +633,26 @@ cancel the parked mics-in-ears idea; it's an either/or with the back port, and
 acoustically it's the weakest of the three mic positions. If he wants both the
 array *and* a back port, the price is trunk +~15 mm (~36.5 cm total) — his call,
 not recommended.
+
+## Update — December 2026 (CAD Phase A + bench measurements)
+
+This study's dimensions are **superseded** by the corrected measurement
+checklist ([cad/panda-cad-final-checklist-2026-11-30.md](cad/panda-cad-final-checklist-2026-11-30.md)):
+thigh = shin = 78.65 mm (not 55), hip spacing 70 mm (not 90), head top
+~390 mm (the 35 cm lock is unachievable), foot 103.93 × 46.90. The mic
+layout in this study is also superseded — the Flex ring is retired; 4 ×
+loose IM73D122 PDM modules in a "front tetra" layout wire into the Flex
+core, which stays in the trunk as capture + AEC only (locked 2026-11-23).
+Lidar is the C1 in a sunk crown pocket (locked 2026-11-23), not the belly
+pod or the back panel.
+
+CAD Phase A (skeleton: leg brackets, trunk shelves, head plate) is **done
+and independently verified 2026-12-05 — ready to print** (sources + docs
+in [cad/](cad/)). All bench measurements closed 2026-12-05
+([cad/panda-bench-measurement-sheet-2026-12-04.md](cad/panda-bench-measurement-sheet-2026-12-04.md)):
+K230 88×55, CR3520 42×24 (holes 18×38, Ø1.0), IP2326 the 31.2×18.1
+variant (holes 15×28.5, Ø1.0), INA226 21.5×25 (holes 18.5, Ø2.0), STS3215
+hole rects from Feetech's vendor STEP (top 20.70×20.50, bottom 24.45×20.50,
+shaft to nearest holes 8.30 mm; top face not flat — side strips +1.50,
+label mesa +2.60, total depth 35.70). MG90S ear servos skipped for now;
+ear lugs stay DO NOT PRINT.

@@ -42,9 +42,12 @@ Reference renders (local project files): `panda-look-master-front.webp`,
 
 - **Style:** robotic hard panels, visible screws and servo joints.
   **No plush/soft shell** — rejected on weight.
-- **Total height ~35 cm.** Head ~15 cm, trunk ~9–10 cm, legs 11–13 cm.
+- **Total height ~35 cm** (locked target — the corrected CAD geometry measures **~390 mm** to the head top and the 35 cm figure is unachievable; the height stays provisional, see the final checklist in [cad/](cad/)). Head ~15 cm, trunk ~9–10 cm, legs 11–13 cm.
 - **Head:** oversized (about half the height), hollow panel shell so the
   size costs almost no weight. White face panel, black round ears.
+  Slightly slimmer front-to-back (approved 2026-11-19): slimmed at the
+  back only, keeping the 70 mm stereo baseline; the crown is not slimmed
+  until the Flex mic ring is measured; exact depth set at CAD.
 - **Eyes are the cameras:** one lens centred in each black eye patch —
   CanMV K230 (full-size) + two small cameras behind the patches.
   Eye spacing sets the stereo baseline.
@@ -53,7 +56,8 @@ Reference renders (local project files): `panda-look-master-front.webp`,
   trunk); ear mics stay parked for later — he already owns small mics.
 - **Mouth:** a small smiling slot, doubling as the speaker grille.
 - **Trunk:** white belly panel over the Pi 5 + 2S2P pack; short black stub
-  arms, fixed (no servos).
+  arms, fixed (no servos). A small horizontal slot in the tummy panel is
+  the TinyF rangefinder's window (2026-11-21).
 - **Legs: under 15 cm as a whole** (hip to floor, foot included) — the
   floor is set by stacking three STS3215 bodies per leg, not by the links.
   Legs must read shorter than the trunk. **Small-step gait** is the design
@@ -71,6 +75,7 @@ Reference renders (local project files): `panda-look-master-front.webp`,
 | IMU | Adafruit BNO055 (STEMMA QT 4646) in the trunk — the Duck's native IMU |
 | Feet | 4 × SS-10 pin-plunger contact switches, 2 per foot |
 | Battery monitor | INA226 ±20 A module (already owned) |
+| Forward ranging | Yahboom TinyF laser rangefinder (already owned) inside the trunk, behind a small open slot in the tummy front panel — the walking-direction collision reflex (decided 2026-11-21) |
 | 5 V rail | CR3520 fixed-5 V buck ×2 (one spare; bench-test first: 6.0 V in, 3–4 A load, hold ≥4.9 V; Pololu D36V50F5 is the fallback) |
 | Eyes | **K230 + 2 cameras** (stereo), UART results link to Pi GPIO 14/15 |
 | Charging | Magnetic pogo pair inlet (bought for the old wheeled dock, reused); hand-park now, self-dock later |
@@ -98,32 +103,42 @@ replaces it.
   microSD, Pi 5 Active Cooler, sole material (3 mm neoprene sheet
   recommended).
 - **Already owned:** Pi 5 8 GB, Bambu Lab A1 mini (prints the shells),
-  INA226, Sipeed mic array, **CanMV K230 (full-size, 85 × 56 mm, 31 g —
-  confirmed in hand 2026-11-16)**, PLA (black/white/pink matte).
+  INA226, Yahboom TinyF laser rangefinder, Sipeed mic array, **CanMV K230
+  (full-size — measured **88 × 55 mm** 2026-12-05, holes Ø3.0, spacing
+  78×49; the drawing's 85×56 is wrong on the outline but the hole
+  spacing matches the CAD)**, PLA
+  (black/white/pink matte).
 - **Design:** assembly + wiring design complete (see
   [assembly-design.md](assembly-design.md)); weight estimate 2.2–2.4 kg.
   Panda trunk is a redesign around the Pi 5 + pack; legs/hips/neck carry
   over from the Duck; head adapts the existing panda v3.5/v3.6 CAD.
-- **Not started:** panda CAD changes, MJCF model, walking-policy training,
-  K230 firmware (CanMV), Pi↔K230 protocol.
+- **Not started:** MJCF model, walking-policy training.
+- **CAD Phase A (skeleton) DONE and independently verified 2026-12-05 — ready to print** (sources + docs in [cad/](cad/); the print zip is in the project files). Bench measurements all closed 2026-12-05 (see [cad/panda-bench-measurement-sheet-2026-12-04.md](cad/panda-bench-measurement-sheet-2026-12-04.md)); MG90S ear servos skipped for now, ear lugs stay DO NOT PRINT.
+- **K230 bench work (started 2026-11-20):** the board boots on the
+  Kendryte CanMV image; face detection, enrolment and recognition
+  verified live on the built-in camera (2026-11-21). Pi↔K230 UART
+  tests are the next bench step.
 
 Full item-by-item list with specs and statuses:
 [shopping-list.md](shopping-list.md)
 
 ## Movement Physics
 
-Paper check of the ~13 cm legs (2026-11-19, full workings in
-[movement-physics.md](movement-physics.md)): **the legs work, with
-margin.** Balanced crouch on one leg loads the knee to 3.2 kg·cm —
-under the STS3215's 5 kg·cm rated torque; worst off-balance transients
-reach ~7.7 kg·cm, ~40% of stall. Centre of mass sits at 158 mm of
-350 mm; at the planned ~0.1 m/s the foot needs to land 13 mm ahead to
-catch a fall, against 57 mm of toe. Cadence ~2 steps/s is inside the
-servos' loaded speed. Two conditions: keep total mass ≤ ~2.4 kg, and
-the gait must list a few degrees toward the standing leg — hip roll,
-not the knee, is the tightest joint (8.1 kg·cm with a level pelvis,
-3–5 kg·cm listed). Foot size and hip spacing are still CAD-pending
-assumptions; the hip-roll figure gets re-checked when CAD fixes them.
+Paper check of the legs (2026-11-19, full workings in
+[movement-physics.md](movement-physics.md)) is **superseded** — it used
+55 mm links and 90 mm hip spacing, both wrong. The corrected check
+(2026-11-30, [cad/panda-cad-final-checklist-2026-11-30.md](cad/panda-cad-final-checklist-2026-11-30.md))
+measured the Duck MJCF directly: thigh = shin = **78.65 mm**, hip
+spacing **70 mm**, foot 103.93 × 46.90, CoM **~193 mm**, head top
+**~390 mm**. Verdict: 390 mm works, but only as a **dynamic machine
+with no static margin anywhere** — it stands at ~73–78° knee flex
+(not the 35° crouch the old check priced), where the single-leg knee
+carries **8.8 kg·cm = 177% of the 5.0 rated**; hip roll is over rated
+in every realistic pose; sideways single-support has no static margin
+at all. It walks by catching itself step by step and stops with both
+feet down. Keep mass down, stay on 7.4 V, never 6 V. (Accepted
+2026-12-01 for the walking/stopping behaviour; the ~390 mm height
+itself stays provisional.)
 
 ## Still open
 
@@ -137,7 +152,9 @@ the Pi; the owned Sipeed array returns to spares and the trunk back
 panel is free again; fit study resolutions note); charging port = back
 of the head with a tall-post dock (fit study, resolutions note); lidar
 = his RPLIDAR C1 is owned, but its placement is parked — his decision,
-pending.
+pending. Forward collision avoidance = the owned TinyF rangefinder in
+the trunk behind a tummy slot (decided 2026-11-21), which takes the
+safety pressure off the parked C1 placement.
 
 ## Files
 
@@ -150,4 +167,10 @@ pending.
   (2026-11-16, with resolutions note)
 - `movement-physics.md` — lever, balance and joint-speed calculations
   for the legs: joint torques by pose, hip-roll finding, capture-point
-  margins, cadence check (2026-11-19)
+  margins, cadence check (2026-11-19). **Superseded on the numbers** by
+  the corrected check — see Movement Physics above and
+  `cad/panda-cad-final-checklist-2026-11-30.md`.
+- `cad/` — Phase A CAD: OpenSCAD sources, the final measurement
+  checklist, the bench measurement sheet, fold-in + redesign logs and
+  independent verification reports (2026-12-05). STLs are generated
+  from the sources; the print zip is in the project files.
