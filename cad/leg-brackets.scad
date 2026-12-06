@@ -330,37 +330,18 @@ module thigh_plate(outboard=false) {
             // See boss_clearance().
             boss_clearance(0, -1, 0.5, 1.0);
             boss_clearance(-link_thigh, +1, 0.5, 1.0);
-            // WEB RELIEF (fix 2026-12-06, strip fix -- see
-            // thigh-strip-fix-log-2026-12-06.md): the X widening did
-            // NOT fix the fit -- the motor still cannot seat. The
-            // label mesa (+2.60, X +/-6.72) has only 0.5 mm Z
-            // clearance to the full-thickness webs at each window
-            // end, so on a tilted hand insertion the mesa's corner
-            // catches on a web and the servo pivots on it instead of
-            // seating flat. The flagged strip (user photo, white
-            // rectangle) is the HIP window's FAR-END web
-            // (Z -34.18..-37.6, 3.42 thick, between the window and
-            // the spacer hole). Cut a through-slot in each web at
-            // the window's X width (+/-8.22) so the mesa passes
-            // through the web: the web's side segments
-            // (X +/-8.22..+/-15) stay full thickness and tie the
-            // rails together. This is a relief of the blocking
-            // strip, NOT a window widening -- the window stays
-            // 16.44 x 25.11. The hip near-end web (Z -5..-9.07) is
-            // NOT relieved: it sits against the counterbore rim and
-            // the mesa's near end is at the insertion pivot, so it
-            // does not catch.
-            // Hip far-end web (the flagged strip). The slot stops
-            // 0.5 short of the spacer-hole edge (Z -37.6) so its
-            // end face is not tangent to the spacer-hole cylinder
-            // (a tangent end leaves a non-manifold edge); the 0.5
-            // bridge is far beyond where the mesa can reach.
-            translate([-8.22, -plate_t/2-0.5, -37.1])
-                cube([16.44, plate_t+1, 2.92]);
-            // Knee near-end web (same 0.5 mm mesa catch, knee servo).
-            // Slot stops 0.5 short of the spacer-hole edge (Z -41.0).
-            translate([-8.22, -plate_t/2-0.5, -44.48])
-                cube([16.44, plate_t+1, 2.98]);
+            // Hip window lengthened 1.0 mm at the FAR end only
+            // (fix 2026-12-06, user instruction: "extend the area
+            // by 1mm only" -- the strip-fix slots are rejected).
+            // The label mesa's far end (plate Z -33.67) had only
+            // 0.5 mm clearance to the hip far-end web (Z -34.18);
+            // this extends the window to Z -35.18 so the mesa has
+            // 1.5 mm clearance. X stays 16.44, near end stays
+            // -9.07, far-end web is now 2.42 mm (was 3.42). Knee
+            // window, shin plate, roll cheek, counterbore, fillet
+            // and inboard plates untouched.
+            translate([-8.22, -plate_t/2-0.5, -35.18])
+                cube([16.44, plate_t+1, 1.0]);
             // hip-axis spline counterbore: 10 mm dia x 1.0 deep from
             // the OUTER face, centred on the 6 mm shaft hole (fix
             // 2026-12-06 -- the horn could not grip the 0.40 spline
@@ -497,26 +478,6 @@ module shin_plate(outboard=false) {
             // mesa clearance 1.5 per side in X, 0.5 per end in Z.
             boss_clearance(0, +1, 0.5, 1.0);
             boss_clearance(-link_shin, +1, 0.5, 1.0);
-            // WEB RELIEF (fix 2026-12-06, strip fix -- see
-            // thigh-strip-fix-log-2026-12-06.md): same mesa-catch
-            // as the thigh plate -- the ankle mesa (+2.60) has only
-            // 0.5 mm Z clearance to the far-end web of the ankle
-            // window, so on a tilted hand insertion it catches and
-            // the servo pivots instead of seating flat. Cut a
-            // through-slot in that web at the window's X width
-            // (+/-8.22): ankle far-end web (Z -37.7..-44.48, 6.78
-            // thick, between the Z=-36 spacer hole and the ankle
-            // window). Side segments (X +/-8.22..+/-15) stay full
-            // thickness. The knee near-end web (Z +5..+9.07) and
-            // the ankle near-end web (Z -69.59..-75.65) are NOT
-            // relieved: both sit at an insertion pivot / against
-            // the counterbore or shaft, so they do not catch.
-            // Ankle far-end web. The slot stops 0.5 short of the
-            // spacer-hole edge (Z -37.7) so its end face is not
-            // tangent to the spacer-hole cylinder (a tangent end
-            // leaves a non-manifold edge).
-            translate([-8.22, -plate_t/2-0.5, -44.48])
-                cube([16.44, plate_t+1, 6.28]);
         }
     }
 }
