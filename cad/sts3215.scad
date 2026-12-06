@@ -193,16 +193,29 @@ module sts3215_back_horn() {
 // do not re-derive the rects elsewhere. The D2.0 case-screw holes at
 // the case ends are NOT in this API and must never be used as
 // bracket holes.
+// CORRECTED 2026-12-06 (thigh-inboard fix): the near pair is
+// +near_axis toward the FAR end, NOT -near_axis toward the output
+// end. The 2026-12-05 check got the rect SIZE (20.70 / 24.45) and
+// the 8.3 distance right but the DIRECTION wrong. Re-verified
+// against the vendor STEP CIRCLE edges (reliable centres): bottom
+// pilots at servo x +8.3 / +32.75, top at +8.3 / +29.0 -- both
+// rects' near pair 8.3 toward the far end, far pair near the far
+// end (the user's back-face photo confirms: near pair just below
+// the back-shaft boss, far pair near the far-end edge, sockets
+// between them). The old -8.3 / +16.15 put the holes 16.6 mm off
+// and missed the case pilots entirely.
 function sts_top_holes() =
-    let (x1 = -sts_top_holes_near_axis,
-         x2 = -sts_top_holes_near_axis + sts_top_holes_l)
+    let (x1 = sts_top_holes_near_axis,
+         x2 = sts_top_holes_near_axis + sts_top_holes_l)
     [[x1,-sts_top_holes_w/2],[x1,sts_top_holes_w/2],
      [x2,-sts_top_holes_w/2],[x2,sts_top_holes_w/2]];
 // 4 bottom-face hole centres (bottom face; local Z -29 stepped end /
-// -32 far end -- see sts3215_body() for the pilot cuts).
+// -32 far end -- see sts3215_body() for the pilot cuts). Both pairs
+// sit on the -32 face (near pair +8.3 is past the stepped output end
+// at X -10.11..0), so the fz conditional below takes -32 for both.
 function sts_bot_holes() =
-    let (x1 = -sts_bot_holes_near_axis,
-         x2 = -sts_bot_holes_near_axis + sts_bot_holes_l)
+    let (x1 = sts_bot_holes_near_axis,
+         x2 = sts_bot_holes_near_axis + sts_bot_holes_l)
     [[x1,-sts_bot_holes_w/2],[x1,sts_bot_holes_w/2],
      [x2,-sts_bot_holes_w/2],[x2,sts_bot_holes_w/2]];
 
