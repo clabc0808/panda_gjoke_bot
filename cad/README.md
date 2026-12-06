@@ -53,10 +53,12 @@ plate may seat ≤0.1 mm proud — benign.
 - `thigh-counterbore-log-2026-12-06.md`,
   `thigh-inboard-fix-log-2026-12-06.md`, `shin-fix-log-2026-12-06.md`,
   `thigh-plate-v2-fix-log-2026-12-06.md`,
-  `thigh-window-correction-log-2026-12-06.md` + matching
+  `thigh-window-correction-log-2026-12-06.md`,
+  `thigh-strip-fix-log-2026-12-06.md` + matching
   `verification-report-*.md` — the Dec 6 thigh/shin fit fixes
   (counterbore, socket cutouts + M2 screws, window widened left/right
-  only, corner fillet), each independently verified
+  only, corner fillet, slots through the far-end webs so the label part
+  clears on insertion), each independently verified
 - `fix-log-2026-12-02.md` + `verification-report-3.md` — the earlier fix
   pass (axis swap, bracket redesign, trunk layout fixes)
 
